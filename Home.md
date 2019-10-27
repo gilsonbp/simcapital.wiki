@@ -6,6 +6,10 @@
 
 ## SIMAuth 
 Endpoins usados para o cadastro de novos usuários e autenticação
+> Todos os endpoints precisa de autenticação. Basta enviar o `access token` retornado nesse endpoint conforme o modelo abaixo:
+```
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNTc0ODAwMzE5LCJqdGkiOiI3MDQxMjkxMTRhZGI0YzE5ODhjN2RiNzY2MjcyYTBlNiIsInVzZXJfaWQiOiI2MGQ3NGU3Ni0zMzBhLTQxN2YtODdmMC00YTQ5MDJjMGE4ZmYifQ.aPDJfX55FBiUPP5J85DWp9xPYxTaSYUGLIZat8AAC6I
+```
 ### Autenticação
 - **POST**: `/token`
 - Payload:
