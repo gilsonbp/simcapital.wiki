@@ -1,7 +1,8 @@
 # Documentação da API Sim Capital
 
 ## Indíce ##
-- [SIM Auth](#SIMAuth)
+- [Endpoints SIM Auth](#SIMAuth)
+- [Endpoints de Capital](#Capital)
 
 ## SIMAuth 
 Endpoins usados para o cadastro de novos usuários do sistema e autenticação
@@ -113,5 +114,111 @@ Endpoins usados para o cadastro de novos usuários do sistema e autenticação
 ```
 ### Excluir Usuários
 - **DELETE**: `/simauth/users/{id}`
+- Response:
+> Retorno `204 No Content`
+
+
+## Capital
+O módulo capital refere-se ao core do sistema onde é possível cadastrar CapitalUser, herança de usuários do sistema e Salary, movimentação de salários do usuário.
+### Criar novo Usuário
+- **POST**: `/capital/users/`
+- Payload:
+```
+{
+	"email": "teste@teste.com",
+	"name": "User Teste",
+	"cpf": "12345678901",
+	"birth_date": "1984-10-27"
+}
+```
+- Response:
+```
+{
+  "id": "d216dfac-42e0-4053-a104-a06be8fb1412",
+  "email": "teste@teste.com",
+  "name": "User Teste",
+  "cpf": "12345678901",
+  "birth_date": "1984-10-27",
+  "avg_salary": 0,
+  "avg_discount": 0,
+  "max_salary": 0,
+  "min_salary": 0
+}
+```
+### Atualizar Usuário
+- **PATCH**: `/capital/users/{id}/`
+- Payload:
+```
+{
+	"cpf": "12345678902"
+}
+```
+- Response:
+```
+{
+  "id": "d216dfac-42e0-4053-a104-a06be8fb1412",
+  "email": "teste@teste.com",
+  "name": "User Teste",
+  "cpf": "12345678902",
+  "birth_date": "1984-10-27",
+  "avg_salary": 0,
+  "avg_discount": 0,
+  "max_salary": 0,
+  "min_salary": 0
+}
+```
+### Detalhes do usuário
+- **GET**: `/capital/users/{id}`
+- Response:
+```
+{
+  "id": "d216dfac-42e0-4053-a104-a06be8fb1412",
+  "email": "teste@teste.com",
+  "name": "User Teste",
+  "cpf": "12345678902",
+  "birth_date": "1984-10-27",
+  "avg_salary": 0,
+  "avg_discount": 0,
+  "max_salary": 0,
+  "min_salary": 0
+}
+```
+### Lista de Usuários
+- **GET**: `/capital/users`
+- Response:
+```
+{
+  "count": 5,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "4b23860e-072b-4f33-be5d-c3a2e4f05118",
+      "email": "teste@teste.com",
+      "name": "User Teste",
+      "cpf": "12345678901",
+      "birth_date": "1984-10-27",
+      "avg_salary": 3050.3,
+      "avg_discount": 260.6,
+      "max_salary": 3050.3,
+      "min_salary": 3050.3
+    },
+    {
+      "id": "fa7fcfb8-b314-4e23-b3c7-345ddb4ae5a7",
+      "email": "teste1@teste.com",
+      "name": "User Teste 1",
+      "cpf": "12345678901",
+      "birth_date": "1983-10-27",
+      "avg_salary": 0,
+      "avg_discount": 0,
+      "max_salary": 0,
+      "min_salary": 0
+    },
+    {...}
+  ]
+}
+```
+### Excluir Usuários
+- **DELETE**: `/capital/users/{id}`
 - Response:
 > Retorno `204 No Content`
