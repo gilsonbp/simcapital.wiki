@@ -1,6 +1,9 @@
 # Documentação da API Sim Capital
 
-## Sim Auth
+## Indíce ##
+- [SIM Auth](#SIMAuth)
+
+## SIMAuth 
 Endpoins usados para o cadastro de novos usuários do sistema e autenticação
 ### Autenticação
 - **POST**: `/token`
