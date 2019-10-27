@@ -5,7 +5,7 @@
 - [Endpoints de Capital](#Capital)
 
 ## SIMAuth 
-Endpoins usados para o cadastro de novos usuários do sistema e autenticação
+Endpoins usados para o cadastro de novos usuários e autenticação
 ### Autenticação
 - **POST**: `/token`
 - Payload:
@@ -220,5 +220,91 @@ O módulo capital refere-se ao core do sistema onde é possível cadastrar Capit
 ```
 ### Excluir Usuários
 - **DELETE**: `/capital/users/{id}`
+- Response:
+> Retorno `204 No Content`
+
+
+### Adicionar um Salário
+É necessário o ID de um Usuário Capital para adicionar um salário
+- **POST**: `/capital/salaries/`
+- Payload:
+```
+{
+	"capital_user": "4b23860e-072b-4f33-be5d-c3a2e4f05118",
+	"salary_date": "2019-11-02",
+	"salary_value": "3050.30",
+	"salary_discount": "260.60"
+}
+```
+- Response:
+```
+{
+  "id": 2,
+  "cpf": "12345678901",
+  "salary_date": "2019-11-02",
+  "salary_value": "3050.30",
+  "salary_discount": "260.60",
+  "created_at": "2019-10-27T15:55:28.611385-03:00",
+  "capital_user": "4b23860e-072b-4f33-be5d-c3a2e4f05118"
+}
+```
+### Atualizar Salário
+- **PATCH**: `/capital/salaries/{id}/`
+- Payload:
+```
+{
+	"salary_date": "2019-11-03"
+}
+```
+- Response:
+```
+{
+  "id": 2,
+  "cpf": "12345678901",
+  "salary_date": "2019-11-03",
+  "salary_value": "3050.30",
+  "salary_discount": "260.60",
+  "created_at": "2019-10-27T15:55:28.611385-03:00",
+  "capital_user": "4b23860e-072b-4f33-be5d-c3a2e4f05118"
+}
+```
+### Detalhes do Salário
+- **GET**: `/capital/salaries/{id}`
+- Response:
+```
+{
+  "id": 2,
+  "cpf": "12345678901",
+  "salary_date": "2019-11-03",
+  "salary_value": "3050.30",
+  "salary_discount": "260.60",
+  "created_at": "2019-10-27T15:55:28.611385-03:00",
+  "capital_user": "4b23860e-072b-4f33-be5d-c3a2e4f05118"
+}
+```
+### Lista de Salarios
+- **GET**: `/capital/salaries`
+- Response:
+```
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 2,
+      "cpf": "12345678901",
+      "salary_date": "2019-11-03",
+      "salary_value": "3050.30",
+      "salary_discount": "260.60",
+      "created_at": "2019-10-27T15:55:28.611385-03:00",
+      "capital_user": "4b23860e-072b-4f33-be5d-c3a2e4f05118"
+    },
+    {...}
+  ]
+}
+```
+### Excluir Salários
+- **DELETE**: `/capital/salaries/{id}`
 - Response:
 > Retorno `204 No Content`
