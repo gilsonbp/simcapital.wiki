@@ -284,6 +284,8 @@ O módulo capital refere-se ao core do sistema onde é possível cadastrar Capit
 ```
 ### Lista de Salarios
 - **GET**: `/capital/salaries`
+É possível filtrar salários passando o parâmetro `?search=temo_para_filtrar`. O filtro levará os campos `cpf`, `name` e `email`.
+Também é possível ordenar os dados passando o parâmetro `?ordering=campo_para_ordenar`. É possível ordenar pelos campos `salary_date` e `capital_user__name`.
 - Response:
 ```
 {
