@@ -3,7 +3,7 @@
 ## Sim Auth
 Endpoins usados para o cadastro de novos usuários do sistema e autenticação
 ### Autenticação
-- URL: `/token`
+- **POST**: `/token`
 - Payload:
 ```
 {
@@ -19,8 +19,23 @@ Endpoins usados para o cadastro de novos usuários do sistema e autenticação
   "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNTc0ODAwMzE5LCJqdGkiOiI3MDQxMjkxMTRhZGI0YzE5ODhjN2RiNzY2MjcyYTBlNiIsInVzZXJfaWQiOiI2MGQ3NGU3Ni0zMzBhLTQxN2YtODdmMC00YTQ5MDJjMGE4ZmYifQ.aPDJfX55FBiUPP5J85DWp9xPYxTaSYUGLIZat8AAC6I"
 }
 ```
+### Atualização do Token
+- **POST**: `/token/refresh`
+- Payload:
+```
+{
+	"refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTU3MjI5NDcxOSwianRpIjoiMDBlNTZjNzcxOWEwNDQwMWEwNjcyODZhNTI1M2E3ZjciLCJ1c2VyX2lkIjoiNjBkNzRlNzYtMzMwYS00MTdmLTg3ZjAtNGE0OTAyYzBhOGZmIn0.kXaCaPgW7YlKTEBuja-tV8yWincmIiONeCvUHBAekgA"
+}
+```
+- Response:
+> Retorna o token `access` atualizado
+```
+{
+  "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNTc0ODAwMzE5LCJqdGkiOiI3MDQxMjkxMTRhZGI0YzE5ODhjN2RiNzY2MjcyYTBlNiIsInVzZXJfaWQiOiI2MGQ3NGU3Ni0zMzBhLTQxN2YtODdmMC00YTQ5MDJjMGE4ZmYifQ.aPDJfX55FBiUPP5J85DWp9xPYxTaSYUGLIZat8AAC6I"
+}
+```
 ### Criar Usuário
-- URL: `/simauth/users/`
+- **POST**: `/simauth/users/`
 - Payload:
 ```
 {
@@ -40,7 +55,7 @@ Endpoins usados para o cadastro de novos usuários do sistema e autenticação
 }
 ```
 ### Editar Usuário
-- URL: `/simauth/users/{id}/`
+- **PATCH**: `/simauth/users/{id}/`
 - Payload:
 ```
 {
@@ -57,3 +72,43 @@ Endpoins usados para o cadastro de novos usuários do sistema e autenticação
   "is_superuser": false
 }
 ```
+### Detalhes do Usuário
+- **GET**: `/simauth/users/{id}`
+- Response:
+```
+{
+  "id": "90f17e3a-feed-47f3-8a34-869c7112c1b0",
+  "email": "teste6@teste.com",
+  "name": "Gilson Paulino",
+  "is_superuser": true
+}
+```
+### Lista de Usuários
+- **GET**: `/simauth/users`
+- Response:
+```
+{
+  "count": 8,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "60d74e76-330a-417f-87f0-4a4902c0a8ff",
+      "email": "teste@teste.com",
+      "name": "Teste User",
+      "is_superuser": true
+    },
+    {
+      "id": "ce8f42be-c949-4c1d-b6a0-5e715ad5a9f9",
+      "email": "teste1@teste.com",
+      "name": "Teste User 1",
+      "is_superuser": false
+    },
+    {...}
+  ]
+}
+```
+### Excluir Usuários
+- **DELETE**: `/simauth/users/{id}`
+- Response:
+> Retorno `204 No Content`
