@@ -40,3 +40,20 @@ Endpoins usados para o cadastro de novos usuários do sistema e autenticação
 }
 ```
 ### Editar Usuário
+- URL: `/simauth/users/{id}/`
+- Payload:
+```
+{
+	"name": "User Teste 2",
+	"is_superuser": false
+}
+```
+- Response:
+```
+{
+  "id": "90f17e3a-feed-47f3-8a34-869c7112c1b0",
+  "email": "teste6@teste.com",
+  "name": "User Teste 2",
+  "is_superuser": false
+}
+```
